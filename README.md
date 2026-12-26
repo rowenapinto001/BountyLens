@@ -169,6 +169,8 @@ Fetched issues are cached locally for 15 minutes. If the cache is fresh, BountyL
 
 BountyLens does not collect personal data. BountyLens does not use analytics. BountyLens does not sell user data. The selected experience, theme, saved bounties and cached public issues are stored locally in `chrome.storage.local`. GitHub issues are retrieved directly from GitHub's public API. No browsing history is read. No GitHub login is required.
 
+Full policy: <https://privacy.signalizeai.org/bountylens>
+
 ## Current Limitations
 
 - The MVP ranks the first 100 recently updated matching GitHub search results.
@@ -189,11 +191,6 @@ BountyLens does not collect personal data. BountyLens does not use analytics. Bo
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 For security reports, read [SECURITY.md](SECURITY.md). Project changes are tracked in [CHANGELOG.md](CHANGELOG.md).
-
-## Privacy
-
-No accounts, no analytics, and nothing about you is collected.
-Full policy: <https://privacy.signalizeai.org/bountylens>
 
 ## License
 
