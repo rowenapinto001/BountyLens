@@ -40,10 +40,6 @@ interface ExperienceSelectorProps {
   onSelect: (value: ExperienceLevel) => void;
 }
 
-export function experienceLabel(level: ExperienceLevel): string {
-  return EXPERIENCE_OPTIONS.find((option) => option.value === level)?.title ?? "Unknown";
-}
-
 export default function ExperienceSelector({ selected, onSelect }: ExperienceSelectorProps) {
   return (
     <div className="experience-grid" role="radiogroup" aria-label="Experience level">
