@@ -3,6 +3,7 @@
   "name": "BountyLens",
   "description": "Find public GitHub issues with the exact bounty label, ranked for your experience.",
   "version": "0.1.0",
+  "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "storage"],
   "host_permissions": ["https://api.github.com/*"],
   "action": {

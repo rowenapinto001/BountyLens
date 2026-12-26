@@ -16,8 +16,11 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       return;
     }
     setSaving(true);
-    await onComplete(selected);
-    setSaving(false);
+    try {
+      await onComplete(selected);
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (

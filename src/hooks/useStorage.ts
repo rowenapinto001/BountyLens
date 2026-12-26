@@ -8,11 +8,15 @@ export function useStorage() {
   useEffect(() => {
     let mounted = true;
 
-    getStorage().then((value) => {
-      if (mounted) {
-        setStorage(value);
-      }
-    });
+    getStorage()
+      .then((value) => {
+        if (mounted) {
+          setStorage(value);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to read extension storage:", error);
+      });
 
     return () => {
       mounted = false;

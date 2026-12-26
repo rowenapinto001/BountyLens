@@ -4,8 +4,10 @@ chrome.runtime.onInstalled.addListener(() => {
   });
 });
 
-chrome.action.onClicked.addListener(async (tab) => {
+chrome.action.onClicked.addListener((tab) => {
   if (typeof tab.windowId === "number") {
-    await chrome.sidePanel.open({ windowId: tab.windowId });
+    chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {
+      // Ignore if the side panel cannot be opened for this window.
+    });
   }
 });

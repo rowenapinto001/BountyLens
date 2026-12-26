@@ -47,7 +47,7 @@ export function useIssues(
 
   const runFetch = useCallback(
     async (force: boolean) => {
-      if (!experience || loadingRef.current) {
+      if (!experience || (loadingRef.current && abortRef.current && !abortRef.current.signal.aborted)) {
         return;
       }
 
@@ -109,9 +109,11 @@ export function useIssues(
           setError(appError);
         }
       } finally {
-        loadingRef.current = false;
-        setLoading(false);
-        setRefreshing(false);
+        if (abortRef.current === controller) {
+          loadingRef.current = false;
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     },
     [experience, storage, updateStorage]

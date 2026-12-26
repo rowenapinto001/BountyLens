@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { paginate } from "../src/utils/pagination";
-import { relativeTimeFromNow } from "../src/utils/dates";
+import { exactDateTime, relativeTimeFromNow } from "../src/utils/dates";
 
 describe("pagination", () => {
   it("handles 0 results", () => {
@@ -36,5 +36,9 @@ describe("relative time formatting", () => {
   it("formats months and years", () => {
     expect(relativeTimeFromNow("2026-03-31T12:00:00Z", now)).toBe("4 months ago");
     expect(relativeTimeFromNow("2025-07-29T12:00:00Z", now)).toBe("1 year ago");
+  });
+
+  it("handles invalid dates in exactDateTime", () => {
+    expect(exactDateTime("not-a-date")).toBe("Unknown date");
   });
 });

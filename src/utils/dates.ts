@@ -30,10 +30,15 @@ export function relativeTimeFromNow(value: string | number | Date, now = Date.no
 }
 
 export function exactDateTime(value: string | number | Date): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return "Unknown date";
+  }
+
   return new Intl.DateTimeFormat(undefined, {
     dateStyle: "medium",
     timeStyle: "short"
-  }).format(new Date(value));
+  }).format(date);
 }
 
 function formatUnit(value: number, unit: string): string {

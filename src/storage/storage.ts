@@ -17,10 +17,21 @@ export async function getStorage(): Promise<ExtensionStorage> {
 }
 
 export async function patchStorage(update: Partial<ExtensionStorage>): Promise<void> {
-  await chrome.storage.local.set({
-    ...update,
-    schemaVersion: SCHEMA_VERSION
-  });
+  const entriesToSet: Record<string, unknown> = { schemaVersion: SCHEMA_VERSION };
+  const keysToRemove: string[] = [];
+
+  for (const [key, value] of Object.entries(update)) {
+    if (value === undefined) {
+      keysToRemove.push(key);
+    } else {
+      entriesToSet[key] = value;
+    }
+  }
+
+  await chrome.storage.local.set(entriesToSet);
+  if (keysToRemove.length > 0) {
+    await chrome.storage.local.remove(keysToRemove);
+  }
 }
 
 export function hasValidCache(storage: ExtensionStorage, now = Date.now()): boolean {

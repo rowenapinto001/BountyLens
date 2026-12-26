@@ -13,15 +13,23 @@ export class AppError extends Error {
   }
 }
 
-export function toRateLimitInfo(headers: Headers): GitHubRateLimitInfo {
+export function toRateLimitInfo(headers: Headers, now = Date.now()): GitHubRateLimitInfo {
   const limit = parseIntegerHeader(headers, "x-ratelimit-limit");
   const remaining = parseIntegerHeader(headers, "x-ratelimit-remaining");
   const resetSeconds = parseIntegerHeader(headers, "x-ratelimit-reset");
+  const retryAfterSeconds = parseIntegerHeader(headers, "retry-after");
+
+  let resetAt: number | undefined;
+  if (typeof resetSeconds === "number") {
+    resetAt = resetSeconds * 1000;
+  } else if (typeof retryAfterSeconds === "number" && retryAfterSeconds >= 0) {
+    resetAt = now + retryAfterSeconds * 1000;
+  }
 
   return {
     limit,
     remaining,
-    resetAt: typeof resetSeconds === "number" ? resetSeconds * 1000 : undefined
+    resetAt
   };
 }
 
