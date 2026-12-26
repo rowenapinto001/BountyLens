@@ -3,7 +3,7 @@ import IssueCard from "./IssueCard";
 
 interface IssueListProps {
   issues: RankedIssue[];
-  listRef: React.RefObject<HTMLDivElement>;
+  listRef: React.RefObject<HTMLDivElement | null>;
   savedIssueIds: Set<number>;
   onToggleSave: (rankedIssue: RankedIssue) => void;
 }

@@ -10,8 +10,8 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        sidepanel: resolve(__dirname, "sidepanel/index.html"),
-        "service-worker": resolve(__dirname, "src/background/service-worker.ts")
+        sidepanel: resolve(import.meta.dirname, "sidepanel/index.html"),
+        "service-worker": resolve(import.meta.dirname, "src/background/service-worker.ts")
       },
       output: {
         entryFileNames: "assets/[name].js",
