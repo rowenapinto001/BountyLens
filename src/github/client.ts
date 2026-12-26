@@ -12,7 +12,7 @@ export async function fetchBountyIssues(signal?: AbortSignal): Promise<FetchBoun
     signal,
     headers: {
       Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
+      "X-GitHub-Api-Version": "2026-03-10"
     }
   });
 

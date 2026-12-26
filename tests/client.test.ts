@@ -75,4 +75,21 @@ describe("fetchBountyIssues error handling", () => {
       kind: "malformed"
     });
   });
+
+  it("sends the 2026-03-10 GitHub REST API version header", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ total_count: 0, incomplete_results: false, items: [] }), {
+        status: 200
+      })
+    );
+
+    await fetchBountyIssues();
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [, init] = fetchSpy.mock.calls[0];
+    expect(init?.headers).toEqual({
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2026-03-10"
+    });
+  });
 });
